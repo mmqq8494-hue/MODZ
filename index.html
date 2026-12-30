@@ -541,7 +541,7 @@ function loadQR(){if(window.qrcode)return Promise.resolve();return qrP||(qrP=new
 
 
 /* ---------- pinned clip / latest video ---------- */
-const SANDBOX=/claude/i.test(location.hostname);
+const BAKED=window.MODZ_BAKED,SANDBOX=!!BAKED||/claude/i.test(location.hostname);
 const PAGE=SANDBOX?'https://claude.ai/artifact/4Dk2ACynhFem31iZRKMZFe':location.href.split(/[?#]/)[0];
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const ytId=u=>{const m=/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/live\/|\/embed\/)([\w-]{11})/.exec(u||'');return m&&m[1]};
@@ -554,19 +554,20 @@ function pinsHTML(){
 /* the newest upload is looked up on every visit; if the lookup fails the card still plays the newest one through the uploads playlist */
 let last=null,m3=null,spin=1;
 try{const c=JSON.parse(localStorage.getItem('modz-last'));if(c&&/^[\w-]{11}$/.test(c.id))last=c}catch(e){}
+if(BAKED)last=BAKED;
 const LIST='UU'+MZ.channelId.slice(2);
 const MP=['pB0','pB1','pB2','pB3'].map(p=>`<use href="#${p}"/>`).join('');
 function latestHTML(){
   const depth='<i></i>'.repeat(10).replace(/<i>/g,(x,n)=>`<i style="transform:translateZ(${-(10-n/7)*2.4}px)">`);
   const mark=`<svg viewBox="0 0 1055 1000" fill-rule="evenodd">${MP}</svg>`;
   const inner=`<span class="m3w" aria-hidden="true"><span class="m3" id="m3">${depth}<span class="m3-f"><span>${mark}<img id="lvI" alt=""></span></span></span></span><span class="pin-t"><span class="pin-k">${svg('youtube')}${T('latest')}</span><b id="lvT">${last?esc(last.title):T('latestT')}</b></span><span class="pin-go">${svg('play')}${T('watch')}</span>`;
-  return SANDBOX?`<div class="pin m"><a class="pin-in" href="https://www.youtube.com/playlist?list=${LIST}" target="_blank" rel="noopener noreferrer">${inner}</a></div>`
+  return SANDBOX?`<div class="pin m" id="lv"><a class="pin-in" href="${last?'https://youtu.be/'+last.id:'https://www.youtube.com/playlist?list='+LIST}" target="_blank" rel="noopener noreferrer">${inner}</a></div>`
     :`<div class="pin m" id="lv"><button type="button" class="pin-in" data-play="${last?last.id+'?':`videoseries?list=${LIST}&`}">${inner}</button></div>`;
 }
 const probe=u=>new Promise(r=>{const i=new Image();i.onload=()=>r(i.naturalWidth>120?i:null);i.onerror=()=>r(null);i.src=u});
 async function paintLast(){
   m3=$('#m3');const w=$('#lv');if(!last||!w||w.classList.contains('playing'))return;
-  $('#lvT').textContent=last.title;$('[data-play]',w).dataset.play=last.id+'?';w.classList.toggle('tall',!!last.tall);
+  $('#lvT').textContent=last.title;const pb=$('[data-play]',w);if(pb)pb.dataset.play=last.id+'?';w.classList.toggle('tall',!!last.tall);
   if(last.img){const im=$('#lvI');im.src=last.img;im.classList.toggle('tallimg',!!last.tall);m3.classList.add('on')}
 }
 async function checkLatest(){
