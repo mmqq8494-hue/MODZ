@@ -394,22 +394,35 @@ dialog[open]{animation:dlg .35s cubic-bezier(.2,.9,.3,1.1)}
 .pin iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
 .pin.tall iframe{aspect-ratio:9/16;max-height:76svh}
 .pin+.pin{margin-top:10px}
-/* latest video inside a 3D cut of the logo mark */
-.pin.m{display:flow-root;clip-path:none;background:none;padding:0;margin:26px 0 6px;isolation:isolate}
-.pin.m::before{content:"";position:absolute;inset:0;z-index:-1;clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);background:linear-gradient(120deg,var(--glow),rgba(0,54,142,.4) 55%,var(--glow))}
-.pin.m .pin-in{margin:1px;width:calc(100% - 2px);min-height:158px;padding-inline-end:210px;clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);background:linear-gradient(100deg,#062a66,var(--night) 70%)}
-.pin.m .pin-t{gap:9px}
-.pin.m .pin-t b{font-size:21px;line-height:1.4;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;padding-bottom:4px;overflow-wrap:anywhere}
-.pin.m .pin-go{display:inline-flex;align-items:center;gap:9px;align-self:flex-start;width:auto;height:40px;padding:0 20px;font-size:14px;font-weight:600;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
-.m3w{position:absolute;z-index:2;inset-inline-end:24px;top:50%;width:178px;height:178px;margin-top:-94px;perspective:620px;pointer-events:none}
-.m3{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform;transform:rotateY(-24deg) rotateX(7deg)}
-.m3 svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;backface-visibility:visible}
-.m3 image{opacity:0;transition:opacity .5s}
-.m3.on image{opacity:1}
-@media (max-width:520px){.pin.m .pin-in{padding-inline:calc(var(--s) + 12px) 160px;min-height:150px}.pin.m .pin-t b{font-size:17px}.m3w{width:146px;height:146px;margin-top:-80px;inset-inline-end:18px}}
-@media (max-width:350px){.pin.m .pin-in{padding-inline-end:128px}.pin.m .pin-t b{font-size:15px}.m3w{width:116px;height:116px;margin-top:-62px;inset-inline-end:14px}}
-@media (min-width:740px) and (max-width:979px) and (min-height:521px){.m3w{width:200px;height:200px;margin-top:-106px;inset-inline-end:40px}.pin.m .pin-in{min-height:176px;padding-inline-end:270px}.pin.m .pin-t b{font-size:25px}}
-@media (min-width:980px){.pin.m{margin-top:20px}}
+/* latest video: its thumbnail on a thick 3D slab cut at the logo's slant, action button mounted on the edge */
+.pin.m{clip-path:none;background:none;padding:0;margin:18px 0 8px}
+.pin.m .pin-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;align-items:start;padding:0;min-height:0;overflow:visible;clip-path:none;background:none}
+.m3w{grid-column:1/-1;display:block;perspective:1100px;padding:0 1.5%}
+.m3{position:relative;display:block;width:100%;aspect-ratio:16/9;transform-style:preserve-3d;will-change:transform;transform:rotateY(-10deg) rotateX(4deg)}
+.m3>i,.m3-f{position:absolute;inset:0;clip-path:polygon(10.5% 0,100% 0,89.5% 100%,0 100%)}
+.m3>i{background:#0A4CC4}.m3>i:nth-child(odd){background:#0B58DC}.m3>i:first-child{background:#3CC8FF}
+.m3-f{background:linear-gradient(120deg,#BFEFFF,var(--glow) 40%,#0A86D8)}
+.m3-f>span{position:absolute;inset:2px;clip-path:inherit;overflow:hidden;display:grid;place-items:center;background:linear-gradient(115deg,#04205a,#0B4FCB 55%,#22A9EC)}
+.m3-f svg{height:56%;fill:#fff}
+.m3-f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.m3-f img.tallimg{object-position:50% 27%}
+.m3.on img{opacity:1}
+.pin.m .pin-t{padding:14px 0 0 0;padding-inline-start:4px;gap:4px}
+.pin.m .pin-t b{font-size:clamp(17px,4.6vw,21px);line-height:1.4;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;padding-bottom:4px;overflow-wrap:anywhere}
+.pin.m .pin-go{z-index:2;display:inline-flex;align-items:center;gap:10px;width:auto;height:54px;margin-top:-22px;margin-inline-end:5%;padding:0 26px;font-size:16px;font-weight:600;clip-path:polygon(11px 0,100% 0,calc(100% - 11px) 100%,0 100%)}
+@media (max-width:360px){.pin.m .pin-go{height:48px;padding:0 20px;font-size:15px}}
+@media (min-width:740px) and (max-width:979px) and (min-height:521px){
+ .pin.m{margin-top:26px}.pin.m .pin-in{grid-template-columns:430px minmax(0,1fr);grid-template-rows:1fr 1fr;gap:12px 26px}
+ .m3w{grid-column:1;grid-row:1/3}.pin.m .pin-t{align-self:end;padding:0}.pin.m .pin-t b{font-size:26px;-webkit-line-clamp:3}
+ .pin.m .pin-go{margin:0;justify-self:start}
+}
+@media (min-width:600px) and (max-width:979px) and (max-height:520px){
+ .pin.m{margin-top:6px}.pin.m .pin-in{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:1fr 1fr;gap:8px 16px}
+ .m3w{grid-column:1;grid-row:1/3}.pin.m .pin-t{align-self:end;padding:0}.pin.m .pin-t b{font-size:16px;-webkit-line-clamp:3}
+ .pin.m .pin-go{margin:0;height:44px;justify-self:start}
+}
+@media (min-width:740px) and (max-width:979px){.row:not(.feat) .tb[data-qr]{display:none}}
+@media (min-width:980px){.pin.m{margin-top:20px}.pin.m .pin-t b{font-size:23px}.pin.m .pin-t{padding-top:18px}.pin.m .pin-go{height:60px;margin-top:-26px;padding:0 32px;font-size:17px}}
 /* countdown */
 .cd{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 10px;padding:12px 22px;background:linear-gradient(110deg,var(--deep),var(--sky));clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);font-weight:600}
 .cd span:last-child{font-family:var(--f-display);font-weight:900;font-variant-numeric:tabular-nums;direction:ltr;letter-spacing:.03em}
@@ -543,22 +556,17 @@ let last=null,m3=null,spin=1;
 const LIST='UU'+MZ.channelId.slice(2);
 const MP=['pB0','pB1','pB2','pB3'].map(p=>`<use href="#${p}"/>`).join('');
 function latestHTML(){
-  const go=`<span class="pin-go">${svg('play')}${T('watch')}</span>`;
-  const inner=`<span class="pin-t"><span class="pin-k">${svg('youtube')}${T('latest')}</span><b id="lvT">${last?esc(last.title):T('latestT')}</b>${go}</span>`;
-  const depth=Array.from({length:11},(_,k)=>`<svg viewBox="0 0 1055 1000" style="transform:translateZ(${-(k+1)*2.2}px)"><g fill="${k>9?'#3CC8FF':k%2?'#0A4CC4':'#0B55D6'}" fill-rule="evenodd">${MP}</g></svg>`).reverse().join('');
-  const face=`<svg viewBox="0 0 1055 1000"><defs><clipPath id="mC">${MP}</clipPath></defs><g fill="url(#gM)" fill-rule="evenodd">${MP}</g><g clip-path="url(#mC)"><image id="lvI" x="0" y="0" width="1055" height="1000" preserveAspectRatio="xMidYMid slice"/></g><g fill="none" stroke="#9BE3FF" stroke-width="9" stroke-opacity=".75">${MP}</g></svg>`;
-  const mark=`<div class="m3w" aria-hidden="true"><div class="m3" id="m3">${depth}${face}</div></div>`;
-  return SANDBOX?`<div class="pin m"><a class="pin-in" href="https://www.youtube.com/playlist?list=${LIST}" target="_blank" rel="noopener noreferrer">${inner}</a>${mark}</div>`
-    :`<div class="pin m" id="lv"><button type="button" class="pin-in" data-play="${last?last.id+'?':`videoseries?list=${LIST}&`}">${inner}</button>${mark}</div>`;
+  const depth='<i></i>'.repeat(10).replace(/<i>/g,(x,n)=>`<i style="transform:translateZ(${-(10-n/7)*2.4}px)">`);
+  const mark=`<svg viewBox="0 0 1055 1000" fill-rule="evenodd">${MP}</svg>`;
+  const inner=`<span class="m3w" aria-hidden="true"><span class="m3" id="m3">${depth}<span class="m3-f"><span>${mark}<img id="lvI" alt=""></span></span></span></span><span class="pin-t"><span class="pin-k">${svg('youtube')}${T('latest')}</span><b id="lvT">${last?esc(last.title):T('latestT')}</b></span><span class="pin-go">${svg('play')}${T('watch')}</span>`;
+  return SANDBOX?`<div class="pin m"><a class="pin-in" href="https://www.youtube.com/playlist?list=${LIST}" target="_blank" rel="noopener noreferrer">${inner}</a></div>`
+    :`<div class="pin m" id="lv"><button type="button" class="pin-in" data-play="${last?last.id+'?':`videoseries?list=${LIST}&`}">${inner}</button></div>`;
 }
 const probe=u=>new Promise(r=>{const i=new Image();i.onload=()=>r(i.naturalWidth>120?i:null);i.onerror=()=>r(null);i.src=u});
 async function paintLast(){
   m3=$('#m3');const w=$('#lv');if(!last||!w||w.classList.contains('playing'))return;
   $('#lvT').textContent=last.title;$('[data-play]',w).dataset.play=last.id+'?';w.classList.toggle('tall',!!last.tall);
-  if(last.img){const im=$('#lvI');im.setAttribute('href',last.img);
-    /* vertical shorts: fill the width and keep the upper part, where faces are */
-    if(last.tall){im.setAttribute('height',1876);im.setAttribute('y',-1876*.12)}else{im.setAttribute('height',1000);im.setAttribute('y',0)}
-    m3.classList.add('on')}
+  if(last.img){const im=$('#lvI');im.src=last.img;im.classList.toggle('tallimg',!!last.tall);m3.classList.add('on')}
 }
 async function checkLatest(){
   if(SANDBOX||document.hidden)return;
@@ -574,7 +582,7 @@ async function checkLatest(){
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkLatest();checkLive()}});
 function m3Frame(t){
   if(!m3||!m3.isConnected)return;spin*=.94;if(spin<.001)spin=0;
-  const s=t/1000,ry=-20+Math.sin(s*.8)*15+(px-.5)*34-spin*200,rx=6+Math.sin(s*.55)*5-(py-.4)*16;
+  const s=t/1000,ry=-7+Math.sin(s*.8)*7+(px-.5)*16-spin*70,rx=4+Math.sin(s*.55)*3-(py-.4)*9;
   m3.style.transform=`translateY(${(Math.sin(s*1.1)*3).toFixed(1)}px) rotateY(${ry.toFixed(2)}deg) rotateX(${rx.toFixed(2)}deg)`;
 }
 function pinned(body){
