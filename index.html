@@ -553,6 +553,7 @@ function pinsHTML(){
 }
 /* the newest upload is looked up on every visit; if the lookup fails the card still plays the newest one through the uploads playlist */
 let last=null,m3=null,spin=1;
+try{const c=JSON.parse(localStorage.getItem('modz-last'));if(c&&/^[\w-]{11}$/.test(c.id))last=c}catch(e){}
 const LIST='UU'+MZ.channelId.slice(2);
 const MP=['pB0','pB1','pB2','pB3'].map(p=>`<use href="#${p}"/>`).join('');
 function latestHTML(){
@@ -577,6 +578,7 @@ async function checkLatest(){
     const b='https://i.ytimg.com/vi/'+m[2]+'/',v=await probe(b+'oardefault.jpg'),tall=!!v&&v.naturalHeight>v.naturalWidth;
     const im=tall?v:(await probe(b+'hq720.jpg')||await probe(b+'hqdefault.jpg'));
     last={id:m[2],title:m[1],tall,img:im&&im.src};spin=1;paintLast();
+    try{localStorage.setItem('modz-last',JSON.stringify(last))}catch(e){}
   }catch(e){}
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkLatest();checkLive()}});
