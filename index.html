@@ -579,13 +579,12 @@ function latestHTML(){
   const depth='<i></i>'.repeat(10).replace(/<i>/g,(x,n)=>`<i style="transform:translateZ(${-(10-n/7)*2.4}px)">`);
   const mark=`<svg viewBox="0 0 1055 1000" fill-rule="evenodd">${MP}</svg>`;
   const inner=`<span class="m3w" aria-hidden="true"><span class="m3" id="m3">${depth}<span class="m3-f"><span>${mark}<img id="lvI" alt=""></span></span></span></span><span class="pin-t"><span class="pin-k">${svg('youtube')}${T('latest')}</span><b id="lvT">${last?esc(last.title):T('latestT')}</b></span><span class="pin-go">${svg('play')}${T('watch')}</span>`;
-  return SANDBOX?`<div class="pin m" id="lv"><a class="pin-in" href="${last?'https://youtu.be/'+last.id:'https://www.youtube.com/playlist?list='+LIST}" target="_blank" rel="noopener noreferrer">${inner}</a></div>`
-    :`<div class="pin m" id="lv"><button type="button" class="pin-in" data-play="${last?last.id+'?':`videoseries?list=${LIST}&`}">${inner}</button></div>`;
+  return `<div class="pin m" id="lv"><a class="pin-in" href="${last?'https://youtu.be/'+last.id:'https://www.youtube.com/playlist?list='+LIST}" target="_blank" rel="noopener noreferrer">${inner}</a></div>`;
 }
 const probe=u=>new Promise(r=>{const i=new Image();i.onload=()=>r(i.naturalWidth>120?i:null);i.onerror=()=>r(null);i.src=u});
 async function paintLast(){
-  m3=$('#m3');const w=$('#lv');if(!last||!w||w.classList.contains('playing'))return;
-  $('#lvT').textContent=last.title;const pb=$('[data-play]',w);if(pb)pb.dataset.play=last.id+'?';w.classList.toggle('tall',!!last.tall);
+  m3=$('#m3');const w=$('#lv');if(!last||!w)return;
+  $('#lvT').textContent=last.title;$('.pin-in',w).href='https://youtu.be/'+last.id;w.classList.toggle('tall',!!last.tall);
   if(last.img){const im=$('#lvI');im.src=last.img;im.classList.toggle('tallimg',!!last.tall);m3.classList.add('on')}
 }
 async function checkLatest(){
@@ -609,17 +608,10 @@ function m3Frame(t){
 }
 function pinned(body){
   return MZ.pins.map(p=>{
-    const id=ytId(p.url),t=esc(p[lang]||p.ar||p.en||T('pinT')),short=/\/shorts\//.test(p.url);
+    const id=ytId(p.url),t=esc(p[lang]||p.ar||p.en||T('pinT'));
     const inner=ART+(id?`<img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" onerror="this.parentNode.parentNode.classList.remove('thumb');this.remove()">`:'')+body(T('pinned'),'thumbtack',t,id?'play':'link');
-    return id&&!SANDBOX?`<div class="pin thumb${short?' tall':''}"><button type="button" class="pin-in" data-play="${id}?">${inner}</button></div>`
-      :`<div class="pin${id?' thumb':''}"><a class="pin-in" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${inner}</a></div>`;
+    return `<div class="pin${id?' thumb':''}"><a class="pin-in" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${inner}</a></div>`;
   }).join('');
-}
-function playPin(b){
-  const w=b.parentNode,f=document.createElement('iframe');
-  f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.play+'autoplay=1&playsinline=1&rel=0';
-  f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.title=T('latest');
-  w.classList.add('playing');w.classList.remove('m');w.replaceChildren(f);
 }
 
 /* ---------- countdown ---------- */
@@ -721,7 +713,7 @@ if(!navigator.share||SANDBOX)$('#qrNat').hidden=true;
 
 /* ---------- optional click counts ---------- */
 if(MZ.goatcounter){const sc=document.createElement('script');sc.async=true;sc.src='https://gc.zgo.at/count.js';sc.dataset.goatcounter=`https://${MZ.goatcounter}.goatcounter.com/count`;document.head.append(sc)}
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="http"],[data-play]');if(a&&window.goatcounter&&goatcounter.count)goatcounter.count({path:'click/'+(a.href||'video').replace(/^https?:\/\/(www\.)?/,''),event:true})});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="http"]');if(a&&window.goatcounter&&goatcounter.count)goatcounter.count({path:'click/'+(a.href||'video').replace(/^https?:\/\/(www\.)?/,''),event:true})});
 
 /* ---------- toast + copy ---------- */
 let tt;
@@ -766,10 +758,7 @@ function render(){
   });
   h+=`<button type="button" class="gb" data-open="gm"><span class="pin-go">${svg('bolt')}</span><span class="pin-t"><b>${T('gT')}</b><span>${T('gSub')}</span></span>${best?`<span class="best"><b>${best}</b>${T('best')}</span>`:''}</button>`;
   h+=`<div class="foot"><b>MODZ</b><span>&copy; ${new Date().getFullYear()} · ${T('foot')}</span></div>`;
-  /* a playing video keeps playing when the language changes */
-  const dk=$('#deck'),keep=$('#lv.playing',dk);
-  if(keep){const tp=document.createElement('div');tp.innerHTML=h;[...dk.children].forEach(c=>c!==keep&&c.remove());let after=false;[...tp.children].forEach(c=>{if(c.id==='lv')after=true;else if(after)dk.append(c);else keep.before(c)})}
-  else dk.innerHTML=h;
+  $('#deck').innerHTML=h;
   // dock
   $('#dock').innerHTML=ITEMS.filter(x=>!x.kind).map(it=>it.kind==='copy'
     ?`<button type="button" class="dk" data-copy="${it.copy}" data-label="${it.copy}" data-n="${L(it.name)}" aria-label="${L(it.name)}">${icoHTML(it)}</button>`
@@ -880,7 +869,6 @@ document.addEventListener('click',e=>{
   if(c){e.preventDefault();copyText(c.dataset.copy,c.dataset.label);if(c.closest('dialog'))$('#pal').close();}
   const q=e.target.closest('[data-qr]');
   if(q){openQR(q.dataset.qr)}
-  const pl=e.target.closest('[data-play]');if(pl)playPin(pl);
   const op=e.target.closest('[data-open]');if(op)openDlg(op.dataset.open);
   const cl=e.target.closest('[data-close]');if(cl)cl.closest('dialog').close();
   const m=e.target.closest('.row-main');
