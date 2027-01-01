@@ -25,7 +25,7 @@
 window.MODZ={
   /* المقطع المثبت فوق: حط الرابط بين علامتين، والعنوان اختياري.
      مثال: pins:[{url:'https://youtu.be/XXXXXXXXXXX', ar:'عنوان المقطع', en:'Video title'}],
-     آخر مقطع من يوتيوب يطلع تحته ويتحدث لحاله، ما يحتاج تغير شي. */
+     آخر فيديو طويل من يوتيوب يطلع تحته ويتحدث لحاله (بدون الشورتس). */
   pins:[],
 
   /* عداد تنازلي. مثال: countdown:{at:'2027-01-01T20:00:00+03:00', ar:'الفيديو الجديد بعد', en:'New video in'},
@@ -53,7 +53,7 @@ window.MODZ={
   ]
 };
 </script>
-<script>if(!window.MODZ_BAKED&&!/claude/i.test(location.hostname)){window.MODZ_EARLY=fetch('https://decapi.me/youtube/latest_video?id='+MODZ.channelId,{cache:'no-store'});MODZ_EARLY.catch(function(){})}</script>
+<script>if(!window.MODZ_BAKED&&!/claude/i.test(location.hostname)){window.MODZ_EARLY=fetch('https://decapi.me/youtube/latest_pl_video?id=UULF'+MODZ.channelId.slice(2),{cache:'no-store'});MODZ_EARLY.catch(function(){})}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"محمد القحطاني","alternateName":["MODZ","Mohammed Alqahtani"],"jobTitle":"Content creator","sameAs":["https://www.youtube.com/@modzq","https://www.tiktok.com/@imo6z","https://www.twitch.tv/imo6z","https://kick.com/imo6z","https://x.com/imo6z","https://www.instagram.com/_mo6z","https://www.snapchat.com/add/i.mo6z"]}</script>
 <link rel="manifest" href="site.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -547,7 +547,7 @@ const svg=(n,c='')=>{const d=IC[n];return `<svg class="i ${c}" viewBox="0 0 ${d[
 
 const MZ=window.MODZ, ITEMS=MZ.links, GROUPS=MZ.groups, ROLES=MZ.roles, MAIL=MZ.mail;
 const UI={
- ar:{name:'محمد القحطاني',search:'ابحث عن منصة',talk:'تعاون',qrFail:'تعذر تحميل الرمز، جرّب مرة ثانية',hint:'اضغط / للبحث · اضغط على اللوجو ثلاث مرات وشوف',deck:'حساباتي',copied:'تم النسخ',copiedWhat:'تم نسخ',manual:'انسخه من هنا:',qrHint:'وجّه كاميرا الجوال على الرمز وتفتح لك الصفحة مباشرة',copyLink:'نسخ الرابط',close:'إغلاق',empty:'ما لقيت شي بهذا الاسم',sub:'اشترك الحين',qrTip:'رمز QR',cpTip:'نسخ',mailTip:'أرسل إيميل',neoOn:'NEO MODE شغّال',neoOff:'رجعنا للوضع العادي',ph:'يوتيوب، تيك توك، ديسكورد...',lang:'EN',foot:'محمد القحطاني',share:'مشاركة',shareT:'شارك صفحتي',wa:'واتساب',watch:'شاهد',latest:'آخر مقطع',latestT:'شغّل آخر فيديو',pinned:'مثبّت',pinT:'شوف المقطع',liveNow:'مباشر الحين',collabTip:'اكتب طلب تعاون',colT:'نتعاون؟',colP:'عبّها وتطلع لك رسالة جاهزة.',cName:'اسمك أو جهتك',cType:'نوع التعاون',types:['إعلان','تغطية','محتوى مشترك','شي ثاني'],cMsg:'التفاصيل',cNeed:'اكتب التفاصيل أول',cSend:'افتح الإيميل',cCopy:'انسخ الرسالة',gT:'تحدي السلاش',gSub:'20 ثانية. كم شفرة تقص؟',gHow:'اسحب إصبعك وقصّ الشفرات. البيضاء بخمس نقاط، والحمراء المفرّغة تنقص ثلاث.',gGo:'ابدأ',gAgain:'مرة ثانية',gShare:'تحدّى خويك',best:'أعلى نتيجة',newBest:'رقم جديد!',ranks:['تسخين بس','يدك خفيفة','قصّاص محترف','وحش السلاش'],gMsg:'جبت SC في تحدي السلاش عند MODZ. تقدر تكسرها؟'},
+ ar:{name:'محمد القحطاني',search:'ابحث عن منصة',talk:'تعاون',qrFail:'تعذر تحميل الرمز، جرّب مرة ثانية',hint:'اضغط / للبحث · اضغط على اللوجو ثلاث مرات وشوف',deck:'حساباتي',copied:'تم النسخ',copiedWhat:'تم نسخ',manual:'انسخه من هنا:',qrHint:'وجّه كاميرا الجوال على الرمز وتفتح لك الصفحة مباشرة',copyLink:'نسخ الرابط',close:'إغلاق',empty:'ما لقيت شي بهذا الاسم',sub:'اشترك الحين',qrTip:'رمز QR',cpTip:'نسخ',mailTip:'أرسل إيميل',neoOn:'NEO MODE شغّال',neoOff:'رجعنا للوضع العادي',ph:'يوتيوب، تيك توك، ديسكورد...',lang:'EN',foot:'محمد القحطاني',share:'مشاركة',shareT:'شارك صفحتي',wa:'واتساب',watch:'شاهد',latest:'آخر فيديو',latestT:'شغّل آخر فيديو',pinned:'مثبّت',pinT:'شوف المقطع',liveNow:'مباشر الحين',collabTip:'اكتب طلب تعاون',colT:'نتعاون؟',colP:'عبّها وتطلع لك رسالة جاهزة.',cName:'اسمك أو جهتك',cType:'نوع التعاون',types:['إعلان','تغطية','محتوى مشترك','شي ثاني'],cMsg:'التفاصيل',cNeed:'اكتب التفاصيل أول',cSend:'افتح الإيميل',cCopy:'انسخ الرسالة',gT:'تحدي السلاش',gSub:'20 ثانية. كم شفرة تقص؟',gHow:'اسحب إصبعك وقصّ الشفرات. البيضاء بخمس نقاط، والحمراء المفرّغة تنقص ثلاث.',gGo:'ابدأ',gAgain:'مرة ثانية',gShare:'تحدّى خويك',best:'أعلى نتيجة',newBest:'رقم جديد!',ranks:['تسخين بس','يدك خفيفة','قصّاص محترف','وحش السلاش'],gMsg:'جبت SC في تحدي السلاش عند MODZ. تقدر تكسرها؟'},
  en:{name:'Mohammed Alqahtani',search:'Find a platform',talk:'Collab',qrFail:"Couldn't load the code, try again",hint:'Press / to search · tap the logo three times',deck:'My accounts',copied:'Copied',copiedWhat:'Copied',manual:'Copy it from here:',qrHint:'Point your phone camera at the code and the page opens right away',copyLink:'Copy link',close:'Close',empty:'Nothing matches that',sub:'Subscribe',qrTip:'QR code',cpTip:'Copy',mailTip:'Send email',neoOn:'NEO MODE on',neoOff:'Back to normal',ph:'YouTube, TikTok, Discord...',lang:'ع',foot:'Mohammed Alqahtani',share:'Share',shareT:'Share my page',wa:'WhatsApp',watch:'Watch',latest:'Latest video',latestT:'Play my latest video',pinned:'Pinned',pinT:'Watch the clip',liveNow:'Live now',collabTip:'Write a collab request',colT:'Work together?',colP:'Fill this in and get a ready message.',cName:'Your name or company',cType:'Type',types:['Ad','Coverage','Joint content','Something else'],cMsg:'Details',cNeed:'Add some details first',cSend:'Open email',cCopy:'Copy message',gT:'Slash challenge',gSub:'20 seconds. How many blades can you cut?',gHow:'Swipe to cut the blades. White ones give five points, hollow red ones take three.',gGo:'Start',gAgain:'Play again',gShare:'Challenge a friend',best:'Best score',newBest:'New best!',ranks:['Just warming up','Quick hands','Pro slasher','Slash beast'],gMsg:'I scored SC in the MODZ slash challenge. Can you beat it?'}
 };
 let lang='ar';
@@ -571,9 +571,9 @@ function pinsHTML(){
 }
 /* the newest upload is looked up on every visit; if the lookup fails the card still plays the newest one through the uploads playlist */
 let last=null,m3=null,spin=1;
-try{const c=JSON.parse(localStorage.getItem('modz-last'));if(c&&/^[\w-]{11}$/.test(c.id))last=c}catch(e){}
+try{const c=JSON.parse(localStorage.getItem('modz-last-long'));if(c&&/^[\w-]{11}$/.test(c.id))last=c}catch(e){}
 if(BAKED)last=BAKED;
-const LIST='UU'+MZ.channelId.slice(2);
+const LIST='UULF'+MZ.channelId.slice(2); /* long videos only, no Shorts */
 const MP=['pB0','pB1','pB2','pB3'].map(p=>`<use href="#${p}"/>`).join('');
 function latestHTML(){
   const depth='<i></i>'.repeat(10).replace(/<i>/g,(x,n)=>`<i style="transform:translateZ(${-(10-n/7)*2.4}px)">`);
@@ -591,13 +591,13 @@ async function checkLatest(){
   if(SANDBOX||document.hidden)return;
   try{
     const early=window.MODZ_EARLY;window.MODZ_EARLY=null;
-    const r=await(early||fetch('https://decapi.me/youtube/latest_video?id='+MZ.channelId,{cache:'no-store'}));
+    const r=await(early||fetch('https://decapi.me/youtube/latest_pl_video?id='+LIST,{cache:'no-store'}));
     const m=/^\s*([\s\S]+) - https:\/\/youtu\.be\/([\w-]{11})\s*$/.exec(r.ok?await r.text():'');
     if(!m||(last&&last.id===m[2]))return;
     const b='https://i.ytimg.com/vi/'+m[2]+'/',v=await probe(b+'oardefault.jpg'),tall=!!v&&v.naturalHeight>v.naturalWidth;
     const im=tall?v:(await probe(b+'hq720.jpg')||await probe(b+'hqdefault.jpg'));
     last={id:m[2],title:m[1],tall,img:im&&im.src};spin=1;paintLast();
-    try{localStorage.setItem('modz-last',JSON.stringify(last))}catch(e){}
+    try{localStorage.setItem('modz-last-long',JSON.stringify(last))}catch(e){}
   }catch(e){}
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkLatest();checkLive()}});
